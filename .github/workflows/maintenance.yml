@@ -1,0 +1,62 @@
+name: Skills maintenance
+
+# On every push and pull request: check that the skills, README, review list
+# and CITATION.cff agree. The run fails (and GitHub emails you) if not.
+# Every Monday: the same check plus review dates, posted as one GitHub issue
+# labelled "maintenance", updated weekly and closed when nothing is left to do.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "41 5 * * 1"   # Mondays, 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history, to compare skill changes with the release date
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+
+      - name: Check skills
+        id: report
+        run: |
+          set +e
+          python3 maintenance/check.py --out report.md
+          status=$?
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # Fail on push and pull request; the weekly run reports through the issue instead.
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "pull_request" ]; then
+            exit $status
+          fi
+
+      - name: Open, update or close the maintenance issue
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEEDS_ACTION: ${{ steps.report.outputs.needs_action }}
+        run: |
+          gh label create maintenance --color FBCA04 \
+            --description "Weekly skills maintenance report" 2>/dev/null || true
+          number=$(gh issue list --label maintenance --state open --json number --jq '.[0].number')
+          if [ "$NEEDS_ACTION" = "true" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file report.md
+            else
+              gh issue create --title "Skills maintenance" --label maintenance --body-file report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue comment "$number" --body "All clear this week. Closing."
+            gh issue close "$number"
+          fi
