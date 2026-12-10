@@ -1,0 +1,57 @@
+# Every skill in this repo, how often it needs a review, and when it was
+# last reviewed.
+#
+# A review means: run the skill on a real test document in the current
+# version of Claude Code, check that it still works and that the output is
+# still good, and fix the SKILL.md (and the README) if not. Then set
+# last_reviewed to today's date and commit.
+#
+# review_every is in months. 6 suits most skills, because Claude Code and the
+# models change; simple utilities can go 12.
+#
+# last_reviewed dates below were first filled in from the date each skill last
+# changed in git. Correct them if you know better.
+#
+# The weekly check also fails if a folder in Skills/ is missing here, so a new
+# skill cannot slip through without a review date.
+
+skills:
+  explain-diff:
+    review_every: 6
+    last_reviewed: 2026-08-02
+  explorable-beamer:
+    review_every: 6
+    last_reviewed: 2026-11-15
+  explorable-deck:
+    review_every: 6
+    last_reviewed: 2026-11-15
+  paper-version:
+    review_every: 6
+    last_reviewed: 2026-11-13
+  paper-website:
+    review_every: 6
+    last_reviewed: 2026-11-15
+  pdf-to-markdown:
+    review_every: 12
+    last_reviewed: 2026-11-13
+  review-grant:
+    review_every: 6
+    last_reviewed: 2026-11-13
+  review-pap:
+    review_every: 6
+    last_reviewed: 2026-11-13
+  review-paper:
+    review_every: 6
+    last_reviewed: 2026-11-15
+  review-paper-checks:
+    review_every: 6
+    last_reviewed: 2026-11-13
+  review-paper-code:
+    review_every: 6
+    last_reviewed: 2026-11-13
+  review-paper-light:
+    review_every: 6
+    last_reviewed: 2026-11-13
+  voice-builder:
+    review_every: 6
+    last_reviewed: 2026-11-23
