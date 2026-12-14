@@ -1,9 +1,9 @@
 ---
 name: review-paper-code
 description: Review research code for reproducibility and quality, extract the paper's claims, compare paper to code, and write a constructive markdown report. Empirical mode handles LaTeX papers with Stata/R/Python analysis code; theory mode (--theory) handles analytical papers with numerical-calibration/symbolic support code (Python, Julia, MATLAB, Mathematica), mapping propositions and figures to the code that verifies them. Auto-detects mode.
-user-invocable: true
-argument-hint: [optional: --theory|--empirical] [optional: path/to/main.tex] [optional: path/to/code_dir] [optional: main|full]
+argument-hint: "[optional: --theory|--empirical] [optional: path/to/main.tex] [optional: path/to/code_dir] [optional: main|full]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
+disable-model-invocation: true
 ---
 
 # Review Paper Code
@@ -40,7 +40,7 @@ Use Glob to search for `**/*.tex`, excluding obvious build folders such as `_min
 
 Identify the main paper file as the best candidate containing `\documentclass` or `\begin{document}`.
 
-If multiple candidates exist, prefer:
+If multiple candidates exist, first discard files whose document class is `beamer` (slides) and files whose name or folder suggests an old draft or a response letter (`response*`, `letter*`, `slides*`, `old*`, `archive/`, etc.). Then prefer:
 1. A path explicitly provided in `$ARGUMENTS`
 2. A file in `Writing/`, `writing/`, `Paper/`, `paper/`, `Draft/`, or the repo root
 3. The file that appears to include the most component files via `\input{}` / `\include{}`
@@ -176,6 +176,8 @@ Store as `CODE_REVIEW_SUMMARY`.
 > - Reviewed code files: [insert `CODE_FILES_REVIEWED`]
 > - README / documentation files: [insert discovered supporting files or "none found"]
 >
+> Review ONLY the files in scope. Do not use Glob or Grep to discover other files, and ignore any previous review reports (`code_review_report*.md`, `PRE_SUBMISSION_REVIEW_*.md`, `QUICK_REVIEW_*.md`, anything in a `reviews/` folder) — they must not influence your review.
+>
 > Review the files and produce a compact report focused on the most decision-relevant findings.
 >
 > Check:
@@ -228,6 +230,8 @@ Store as `CODE_REVIEW_SUMMARY`.
 **[THEORY VARIANT]** Prompt *(use when `REVIEW_MODE = theory`)*:
 
 > You are reviewing the numerical and analytical support code for an economic-theory paper. The code typically calibrates a model, generates numerical examples, computes thresholds/equilibria, performs symbolic derivations, and produces the paper's figures. There is usually no external dataset — "reproducibility" means a reader can re-run the scripts and regenerate the same numbers and figures.
+>
+> Review ONLY the files in scope. Do not use Glob or Grep to discover other files, and ignore any previous review reports (`code_review_report*.md`, `PRE_SUBMISSION_REVIEW_*.md`, `QUICK_REVIEW_*.md`, anything in a `reviews/` folder) and old paper drafts — they must not influence your review.
 >
 > Files in scope:
 > - Reviewed code files: [insert `CODE_FILES_REVIEWED`]
@@ -296,7 +300,7 @@ Store as `MAPPING_SUMMARY`.
 > - Reviewed code files: [insert `CODE_FILES_REVIEWED`]
 > - Code directory: [insert `CODE_DIR`]
 >
-> Read the code files as needed and identify whether the paper's core empirical design appears in the code.
+> Read the code files as needed and identify whether the paper's core empirical design appears in the code. Confine your reading to the listed code files and files inside the code directory that they reference. Ignore any previous review reports (`code_review_report*.md`, `PRE_SUBMISSION_REVIEW_*.md`, `QUICK_REVIEW_*.md`, anything in a `reviews/` folder) and old paper drafts — they must not influence the mapping.
 >
 > Focus on the main paper elements only:
 > 1. Main tables and figures
@@ -336,6 +340,8 @@ Store as `MAPPING_SUMMARY`.
 **[THEORY VARIANT]** Prompt *(use when `REVIEW_MODE = theory`)*:
 
 > You are mapping an economic-theory paper's formal results and numerical exhibits to its support code. The goal is to check whether the code actually verifies the propositions and generates the figures the paper claims, and whether the parameters used are consistent with the paper.
+>
+> Review ONLY the files in scope. Do not use Glob or Grep to discover other files, and ignore any previous review reports (`code_review_report*.md`, `PRE_SUBMISSION_REVIEW_*.md`, `QUICK_REVIEW_*.md`, anything in a `reviews/` folder) and old paper drafts — they must not influence your review.
 >
 > Inputs:
 > - Paper summary (results, parameters, numerical examples, figures): [insert `PAPER_SUMMARY`]
@@ -388,8 +394,10 @@ Create:
 
 ## Phase 5: Write the Report
 
-Write the final report to the current working directory as:
-- `code_review_report.md`
+Write the final report to a `reviews/` subfolder of the current working directory (create it if it does not exist) as:
+- `reviews/code_review_report.md`
+
+Keeping the report in `reviews/` prevents it from being picked up as project material by future review runs.
 
 **In theory mode**, keep the same structure but: title the report "Numerical Support Review: [Paper Title]"; in the Reproducibility Checklist, replace the rows below with the theory checklist rows (parameter values match paper; seed practice for any stochastic step; figures/numbers regenerated by scripts; numerical-method robustness; symbolic results checked against stated expressions; environment/version capture; run order); and retitle "Paper-Code Consistency" as "Results/Figures-to-Code Consistency", mapping propositions, numerical examples, and figures rather than tables and regressions.
 
@@ -460,7 +468,7 @@ Keep the final report readable. Prefer concise, high-signal summaries over exhau
 
 After writing the report, tell the user:
 - that the code review is complete
-- that the report was written to `code_review_report.md`
+- that the report was written to `reviews/code_review_report.md`
 - the `Overall Assessment`
 - 3-5 bullets from `What's Working Well`
 - the top 3 suggested next steps
