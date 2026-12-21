@@ -1,6 +1,6 @@
 ---
 name: paper-website
-description: Build a digital edition of an academic paper, a simple static website for an academic audience made from the paper's LaTeX source. The paper's text is split into one page per section with the PDF's own section, figure, table and equation numbers, footnotes that open in place, linked citations and a reference list, hover previews, full-text search, dark mode, a cite box, and CSV download of every table. The author decides whether the site carries data (none, figures redrawn from aggregate tables with a table view and download, or also a results explorer) and answers a short list of customization questions first. Use this whenever someone wants a website, web version, online version, HTML version, digital edition, companion site or project page for a paper, working paper, thesis chapter or article, wants to "put the paper online", "make the paper readable in a browser", "publish the paper on GitHub Pages", or asks to rebuild or restyle a site made this way. Not for a slide deck (explorable-deck, explorable-beamer, explorable-pptx), a Nicky Case style explorable (explorable-explanations), or a policy brief or summary of the paper (paper-version).
+description: Build a static website of an academic paper from its LaTeX source, with one page per section, the PDF's numbering, linked citations and search. Use when the user wants a website, web or HTML version, or project page for a paper, or to put a paper online or on GitHub Pages. Not for slides or a policy brief (paper-version).
 ---
 
 # Paper website

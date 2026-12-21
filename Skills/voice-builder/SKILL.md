@@ -1,6 +1,6 @@
 ---
 name: voice-builder
-description: Build, test and maintain a voice file from the user's own writing, so that an agent edits and drafts in their voice. Reads a folder of the user's papers or other prose, records who wrote each sample and for whom, separates habits from the quirks of one paper, writes voice.md with quoted evidence, checks every claim against the sources, wires the file into CLAUDE.md and tests it on a real paragraph. Also turns a later correction into a lasting rule. Use when the user asks to "extract my voice", "build a voice file", "make a style guide from my papers", "make the AI write like me", "update my voice file", corrects a draft that was written with an existing voice file and says it "does not sound like me", or runs /voice-builder. Not for a one-off rewrite when no voice file exists or is wanted (use prose-revision).
+description: Build, test and update a voice file (voice.md) from the user's own papers, so drafts and edits sound like them. Use when the user asks to extract their voice, build a style guide from their papers, make the AI write like them, or update the voice file, or says a draft does not sound like them. Not for a one-off rewrite (prose-revision).
 argument-hint: "[samples-folder] [output-file] | learn | check"
 ---
 
